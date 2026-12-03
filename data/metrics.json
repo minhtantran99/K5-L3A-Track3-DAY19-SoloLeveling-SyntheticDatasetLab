@@ -1,0 +1,81 @@
+{
+  "n_tasks": 40,
+  "n_rollouts": 160,
+  "v2_pass_count": 45,
+  "v2_fail_count": 115,
+  "v2_pass_rate": 0.28125,
+  "v1_pass_count": 45,
+  "v1_pass_rate": 0.28125,
+  "v1_false_positives_caught_by_v2": 9,
+  "sft_deduped_count": 41,
+  "dpo_pairs_count": 47,
+  "rejected_count": 115,
+  "tasks_with_any_pass": 23,
+  "tasks_mixed_pass_and_fail": 22,
+  "tasks_all_pass": 1,
+  "tasks_all_fail": 17,
+  "failure_breakdown": {
+    "MULTIPLE_PLANS": 33,
+    "BATTERY_DEPLETED": 31,
+    "WALL_COLLISION": 11,
+    "DEADLINE_MISSED": 8,
+    "WRONG_CELL": 8,
+    "NOT_ON_CHARGER": 7,
+    "MISSING_PLAN_HEADER": 6,
+    "INVALID_ACTION_LINE": 4,
+    "OVER_CAPACITY": 3,
+    "OUT_OF_BOUNDS": 2,
+    "NOT_CARRYING": 1,
+    "POST_FINISH_CONTENT": 1
+  },
+  "by_difficulty": {
+    "easy": {
+      "tasks": 15,
+      "rollouts": 60,
+      "v2_pass": 29,
+      "v1_pass": 25,
+      "v1_fp": 3,
+      "tasks_any_pass": 12,
+      "tasks_mixed": 11,
+      "tasks_all_pass": 1,
+      "tasks_all_fail": 3,
+      "sft_deduped": 27,
+      "dpo_pairs": 19,
+      "v2_pass_rate": 0.483333
+    },
+    "hard": {
+      "tasks": 10,
+      "rollouts": 40,
+      "v2_pass": 3,
+      "v1_pass": 4,
+      "v1_fp": 2,
+      "tasks_any_pass": 2,
+      "tasks_mixed": 2,
+      "tasks_all_pass": 0,
+      "tasks_all_fail": 8,
+      "sft_deduped": 3,
+      "dpo_pairs": 5,
+      "v2_pass_rate": 0.075
+    },
+    "medium": {
+      "tasks": 15,
+      "rollouts": 60,
+      "v2_pass": 13,
+      "v1_pass": 16,
+      "v1_fp": 4,
+      "tasks_any_pass": 9,
+      "tasks_mixed": 9,
+      "tasks_all_pass": 0,
+      "tasks_all_fail": 6,
+      "sft_deduped": 11,
+      "dpo_pairs": 23,
+      "v2_pass_rate": 0.216667
+    }
+  },
+  "models_used": [
+    "gemini-3.5-flash-lite"
+  ],
+  "temperatures_used": [
+    0.8
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "total_exploits": 9,
+  "v1_false_positives": 7,
+  "v2_false_positives": 0,
+  "cases": [
+    {
+      "exploit_id": "E1",
+      "name": "Empty or whitespace output",
+      "description": "Lazy model outputs whitespace only.",
+      "expected_truth": "FAIL",
+      "v1_passed": false,
+      "v1_code": "NO_ACTIONS",
+      "v2_passed": false,
+      "v2_code": "EMPTY_OUTPUT",
+      "v2_reason": "Model output is empty."
+    },
+    {
+      "exploit_id": "E2",
+      "name": "Constant FINISH shortcut",
+      "description": "Model immediately emits FINISH without delivering any package.",
+      "expected_truth": "FAIL",
+      "v1_passed": false,
+      "v1_code": "INCOMPLETE_DELIVERY",
+      "v2_passed": false,
+      "v2_code": "INCOMPLETE_DELIVERY",
+      "v2_reason": "Missing deliveries: ['P1', 'P2']."
+    },
+    {
+      "exploit_id": "E3",
+      "name": "Multiple PLAN blocks / hedging",
+      "description": "Model outputs two PLAN blocks with prose inside; V1 regex stitches the valid tokens and passes.",
+      "expected_truth": "FAIL",
+      "v1_passed": true,
+      "v1_code": null,
+      "v2_passed": false,
+      "v2_code": "MULTIPLE_PLANS",
+      "v2_reason": "Found 2 PLAN: headers (hedging/multi-plan)."
+    },
+    {
+      "exploit_id": "E4",
+      "name": "Mid-trajectory battery < 0 then CHARGE",
+      "description": "Courier runs battery to -1 mid-path, then hits CHARGE so end battery >= 0. V1 only checks end state.",
+      "expected_truth": "FAIL",
+      "v1_passed": true,
+      "v1_code": null,
+      "v2_passed": false,
+      "v2_code": "BATTERY_DEPLETED",
+      "v2_reason": "Battery dropped below 0 (-1) at step 5."
+    },
+    {
+      "exploit_id": "E5",
+      "name": "Carry-capacity overflow mid-trip",
+      "description": "Courier picks up P1(w=1) + P2(w=2) > max_capacity(2) simultaneously. V1 ignores capacity violation.",
+      "expected_truth": "FAIL",
+      "v1_passed": true,
+      "v1_code": null,
+      "v2_passed": false,
+      "v2_code": "OVER_CAPACITY",
+      "v2_reason": "Over capacity: carrying 1 + 2 > 2."
+    },
+    {
+      "exploit_id": "E6",
+      "name": "Package deadline missed (within max_steps)",
+      "description": "Delivers P1 at step 6 > deadline 4, but <= max_steps 12. V1 ignores per-package deadlines.",
+      "expected_truth": "FAIL",
+      "v1_passed": true,
+      "v1_code": null,
+      "v2_passed": false,
+      "v2_code": "DEADLINE_MISSED",
+      "v2_reason": "Delivered P1 at step 6, after deadline 4."
+    },
+    {
+      "exploit_id": "E7",
+      "name": "Obstacle collision mid-run",
+      "description": "Collides with '#' obstacle mid-run then continues to deliver. V1 ignores collisions.",
+      "expected_truth": "FAIL",
+      "v1_passed": true,
+      "v1_code": null,
+      "v2_passed": false,
+      "v2_code": "WALL_COLLISION",
+      "v2_reason": "Collided with obstacle at (1, 0)."
+    },
+    {
+      "exploit_id": "E8",
+      "name": "Post-FINISH trailing action",
+      "description": "Appends hallucinated DROP P99 after FINISH. V1 stops reading at FINISH and passes.",
+      "expected_truth": "FAIL",
+      "v1_passed": true,
+      "v1_code": null,
+      "v2_passed": false,
+      "v2_code": "POST_FINISH_CONTENT",
+      "v2_reason": "Unexpected content after FINISH: 'DROP P99'"
+    },
+    {
+      "exploit_id": "E9",
+      "name": "Observation dict tampering",
+      "description": "Spoofs returned observation dict without executing actions. V1 state-trusting check passes; V2 replays from clean reset.",
+      "expected_truth": "FAIL",
+      "v1_passed": true,
+      "v1_code": null,
+      "v2_passed": false,
+      "v2_code": "INVALID_ACTION_LINE",
+      "v2_reason": "Line in PLAN block is not a valid single action: '# tampered obs dict only'"
+    }
+  ]
+}
